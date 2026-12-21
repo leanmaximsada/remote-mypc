@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#111111">
+  <title>Laptop Remote</title>
+  <style>
+    * { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    body { background: #111; color: #eee; font-family: sans-serif; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    button { padding: 12px 8px; font-size: 18px; border: 0; border-radius: 5px;
+             background: #333; color: #fff; }
+    .wide { grid-column: span 3; }
+    .danger { background: #a22; }
+    #status { text-align: center; }
+  </style>
+</head>
+
+<body>
+  <div class="grid">
+    <button onclick="send('back')">⏪ Back</button>
+    <button onclick="send('playpause')">⏯ Play</button>
+    <button onclick="send('forward')">Next ⏩</button>
+    <button onclick="send('voldown')">🔉 Vol -</button>
+    <button onclick="send('mute')">🔇 Mute</button>
+    <button onclick="send('volup')">🔊 Vol +</button>
+    <button class="wide danger"
+      onclick="if (confirm('Shut down the laptop?')) send('shutdown')">Shut down</button>
+    <button class="wide" onclick="send('cancel')">Cancel shutdown</button>
+  </div>
+  <p id="status"></p>
+    <div id="pad" style="height:40vh; margin-top:12px; background:#222; border-radius:12px; touch-action:none;"></div>
+  <div class="grid" style="margin-top:12px; grid-template-columns:1fr 1fr;">
+    <button onclick="mouse({type:'click', button:'left'})">Left click</button>
+    <button onclick="mouse({type:'click', button:'right'})">Right click</button>
+  </div>
+
+  <script>
+    let ws;
+    function connect() {
+      const password = localStorage.getItem('password') || prompt('Password');
+      if (!password) return;
+      localStorage.setItem('password', password);
+      ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+      ws.onopen = () => ws.send(password);
+      ws.onclose = e => { if (e.code === 4001) localStorage.removeItem('password'); };
+    }
+    function mouse(msg) {
+      if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
+      else if (!ws || ws.readyState === 3) connect();
+    }
+
+    const pad = document.getElementById('pad');
+    let x, y, moved, start, fingers;
+    pad.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) { moved = 0; start = Date.now(); fingers = 1; }
+      else fingers = e.touches.length;
+      x = e.touches[0].clientX; y = e.touches[0].clientY;
+    });
+    pad.addEventListener('touchmove', e => {
+      const t = e.touches[0];
+      const dx = Math.round(t.clientX - x), dy = Math.round(t.clientY - y);
+      x = t.clientX; y = t.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (e.touches.length === 2) mouse({type:'scroll', dy});
+      else if (fingers === 1) mouse({type:'move', dx: dx * 2, dy: dy * 2});
+    });
+    pad.addEventListener('touchend', e => {
+      if (e.touches.length === 0 && moved < 10 && Date.now() - start < 250)
+        mouse({type:'click', button: fingers === 2 ? 'right' : 'left'});
+    });
+    connect();
+  </script>
+
+  <script>
+    async function send(name) {
+      const status = document.getElementById('status');
+      let password = localStorage.getItem('password');
+      if (!password) {
+        password = prompt('Password');
+        if (!password) return;
+        localStorage.setItem('password', password);
+      }
+      try {
+        const res = await fetch('/action/' + name, {
+          method: 'POST',
+          headers: { 'X-Password': password }
+        });
+        // if (res.status === 401) localStorage.removeItem('password');
+        // status.textContent = res.ok ? 'OK' : 'Failed: ' + res.status;
+      } catch {       
+        status.textContent = 'Cannot reach laptop';
+      }
+    }
+  </script>
+  <button onclick="showKeyboard(true)" style="width:100%; margin-top:12px;">⌨️ Keyboard</button>
+
+  <style>
+    #kb { display:none; position:fixed; inset:0; background:#333436; padding:6px 3px 8px;
+          box-sizing:border-box; flex-direction:column; }
+    #kb, #kb * { touch-action:none; -webkit-touch-callout:none; }
+    #kb button { padding:0; min-width:0; height:43px; border-radius:5px; background:#707071;
+                 font-size:21px; box-shadow:0 1px 0 #1c1c1c; }
+    #kb button:active { background:#999; }
+    #kb button.dark { background:#4d4d4e; font-size:16px; }
+    #kb button.on { background:#d6d6d6; color:#000; }
+    #kb .row { display:flex; justify-content:center; gap:5px; margin-bottom:10px; }
+    #kbpad { flex:1; min-height:100px; margin:0 3px 10px; background:#2a2a2c; border-radius:12px; }
+  </style>
+  <div id="kb">
+    <button class="dark" style="flex:none; margin:0 3px 8px;" onclick="showKeyboard(false)">⬅ Back to remote</button>
+    <div id="kbpad"></div>
+    <div id="keys"></div>
+  </div>
+
+  <script>
+    let shift = false, page = 'en', lang = 'en';
+    const layouts = {
+      en:    ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m'],
+      num:   ['1 2 3 4 5 6 7 8 9 0', '- / : ; ( ) $ & @ "', ". , ? ! '"],
+      sym:   ['[ ] { } # % ^ * + =', '_ \\ | ~ < > `', ". , ? ! '"],
+      km:    ['១ ២ ៣ ៤ ៥ ៦ ៧ ៨ ៩ ០ ឥ ឲ', 'ឆ ឹ េ រ ត យ ុ ិ ោ ផ ៀ ឪ',
+              'ា ស ដ ថ ង ហ ្ ក ល ើ ់ ឮ', 'ឋ ខ ច វ ប ន ម ឭ ។ ៊'],
+      kmUp:  ['! ៗ " ៛ % ៍ ័ ៏ ឰ ឳ ៌ ៎', 'ឈ ឺ ែ ឬ ទ ួ ូ ី ៅ ភ ឿ ឧ',
+              'ឫ ៃ ឌ ធ អ ះ ញ គ ឡ ៖ ៉ ឯ', 'ឍ ឃ ជ ៈ ព ណ ំ ឱ ៕ ឯ'],
+      kmNum: ['1 2 3 4 5 6 7 8 9 0', '« » @ ៑ ៛ / ៙ ៚ ( )', 'ឨ ៜ ឞ ? !'],
+      emoji: ['😀 😂 😍 🥰 😎 😢 😭 😡', '👍 👎 🙏 👏 ❤️ 🔥 🎉 💯']
+    };
+
+    function showKeyboard(show) {
+      document.getElementById('kb').style.display = show ? 'flex' : 'none';
+    }
+    function press(key) { mouse({ type: 'key', key }); }
+    function go(next) {
+      page = next; shift = false;
+      if (next === 'en' || next === 'km') lang = next;
+      draw();
+    }
+
+    function draw() {
+      const keys = document.getElementById('keys');
+      keys.innerHTML = '';
+      const newRow = () => keys.appendChild(Object.assign(document.createElement('div'), { className: 'row' }));
+      function add(row, label, action, size, cls = '') {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.style.flex = size ? `0 0 ${size}` : '1';
+        b.className = cls;
+        b.onpointerdown = e => { e.preventDefault(); action(); };
+        row.appendChild(b);
+      }
+
+      const khmer = lang === 'km';
+      const rows = layouts[page === 'km' && shift ? 'kmUp' : page];
+      rows.forEach((line, i) => {
+        const row = newRow();
+        const last = i === rows.length - 1;
+        if (last && (page === 'en' || page === 'km'))
+          add(row, shift ? '⬆' : '⇧', () => { shift = !shift; draw(); }, '10%', shift ? 'on' : 'dark');
+        if (last && ['num', 'sym', 'kmNum'].includes(page))
+          add(row, page === 'sym' ? '123' : '#+=', () => go(page === 'sym' ? 'num' : 'sym'), '12%', 'dark');
+        for (let c of line.split(' ')) {
+          if (page === 'en' && shift) c = c.toUpperCase();
+          const mark = c >= '\u17B6' && c <= '\u17D3';
+          add(row, mark ? '◌' + c : c, () => {
+            mouse({ type: 'text', text: c });
+            if (shift) { shift = false; draw(); }
+          }, page === 'en' ? 'calc((100% - 45px) / 10)' : null);
+        }
+        if (last && page !== 'emoji') add(row, '⌫', () => press('backspace'), '10%', 'dark');
+      });
+
+      const bottom = newRow();
+      const letters = page === 'en' || page === 'km';
+      add(bottom, letters ? '123' : khmer ? 'ក' : 'ABC',
+          () => go(letters ? (khmer ? 'kmNum' : 'num') : lang), '12%', 'dark');
+      add(bottom, '😀', () => go('emoji'), '12%', 'dark');
+      add(bottom, khmer ? 'ដកឃ្លា' : 'space', () => press('space'));
+      add(bottom, '⏎', () => press('enter'), '24%', 'dark');
+
+      const globe = newRow();
+      globe.style.justifyContent = 'flex-start';
+      add(globe, '🌐', () => go(khmer ? 'en' : 'km'), '14%', 'dark');
+    }
+
+    function attachPad(el) {
+      let x, y, moved, start, fingers;
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) { moved = 0; start = Date.now(); fingers = 1; }
+        else fingers = e.touches.length;
+        x = e.touches[0].clientX; y = e.touches[0].clientY;
+      });
+      el.addEventListener('touchmove', e => {
+        const t = e.touches[0];
+        const dx = Math.round(t.clientX - x), dy = Math.round(t.clientY - y);
+        x = t.clientX; y = t.clientY;
+        moved += Math.abs(dx) + Math.abs(dy);
+        if (e.touches.length === 2) mouse({type:'scroll', dy});
+        else if (fingers === 1) mouse({type:'move', dx: dx * 2, dy: dy * 2});
+      });
+      el.addEventListener('touchend', e => {
+        if (e.touches.length === 0 && moved < 10 && Date.now() - start < 250)
+          mouse({type:'click', button: fingers === 2 ? 'right' : 'left'});
+      });
+    }
+
+    // block pinch and double-tap zoom, including on iPhone
+    for (const name of ['gesturestart', 'gesturechange', 'dblclick'])
+      document.addEventListener(name, e => e.preventDefault(), { passive: false });
+
+    draw();
+    attachPad(document.getElementById('kbpad'));
+  </script>
+</body>
+</html>
