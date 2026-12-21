@@ -12,7 +12,7 @@
     * { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     body { background: #111; color: #eee; font-family: sans-serif; padding: 16px; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    button { padding: 12px 8px; font-size: 18px; border: 0; border-radius: 5px;
+    button { padding: 20px 8px; font-size: 18px; border: 0; border-radius: 5px;
              background: #333; color: #fff; }
     .wide { grid-column: span 3; }
     .danger { background: #a22; }
@@ -21,6 +21,18 @@
 </head>
 
 <body>
+    <div class="grid">
+
+    <button onclick="send('voldown')">🔉 Vol -</button>
+    <button onclick="send('mute')">🔇 Mute</button>
+    <button onclick="send('volup')">🔊 Vol +</button>
+    <button class="wide danger"
+      onclick="if (confirm('Shut down the laptop?')) send('shutdown')">Shut down</button>
+    <button class="wide" onclick="send('cancel')">Cancel shutdown</button>
+        <button onclick="send('back')">⏪ Back</button>
+    <button onclick="send('playpause')">⏯ Play</button>
+    <button onclick="send('forward')">Next ⏩</button>
+  </div>
 
   <p id="status"></p>
     <div id="pad" style="height:40vh; margin-top:12px; background:#222; border-radius:12px; touch-action:none;"></div>
