@@ -21,17 +21,7 @@
 </head>
 
 <body>
-  <div class="grid">
-    <button onclick="send('back')">⏪ Back</button>
-    <button onclick="send('playpause')">⏯ Play</button>
-    <button onclick="send('forward')">Next ⏩</button>
-    <button onclick="send('voldown')">🔉 Vol -</button>
-    <button onclick="send('mute')">🔇 Mute</button>
-    <button onclick="send('volup')">🔊 Vol +</button>
-    <button class="wide danger"
-      onclick="if (confirm('Shut down the laptop?')) send('shutdown')">Shut down</button>
-    <button class="wide" onclick="send('cancel')">Cancel shutdown</button>
-  </div>
+
   <p id="status"></p>
     <div id="pad" style="height:40vh; margin-top:12px; background:#222; border-radius:12px; touch-action:none;"></div>
   <div class="grid" style="margin-top:12px; grid-template-columns:1fr 1fr;">
@@ -140,7 +130,21 @@
       if (next === 'en' || next === 'km') lang = next;
       draw();
     }
-
+    function holdRepeat(button) {
+      let delay, repeat;
+      const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+      button.onpointerdown = e => {
+        e.preventDefault();
+        stop();
+        press('backspace');
+        delay = setTimeout(() => {
+          repeat = setInterval(() => press('backspace'), 80);
+        }, 400);
+      };
+      for (const name of ['pointerup', 'pointercancel', 'pointerleave'])
+        button.addEventListener(name, stop);
+      button.oncontextmenu = e => e.preventDefault();
+    }
     function draw() {
       const keys = document.getElementById('keys');
       keys.innerHTML = '';
@@ -152,6 +156,7 @@
         b.className = cls;
         b.onpointerdown = e => { e.preventDefault(); action(); };
         row.appendChild(b);
+        return b;
       }
 
       const khmer = lang === 'km';
@@ -171,7 +176,7 @@
             if (shift) { shift = false; draw(); }
           }, page === 'en' ? 'calc((100% - 45px) / 10)' : null);
         }
-        if (last && page !== 'emoji') add(row, '⌫', () => press('backspace'), '10%', 'dark');
+        if (last && page !== 'emoji') holdRepeat(add(row, '⌫', () => {}, '10%', 'dark'));
       });
 
       const bottom = newRow();
