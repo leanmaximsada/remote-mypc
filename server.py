@@ -15,6 +15,12 @@ pyautogui.FAILSAFE = False  # keeps buttons working if the mouse is in a corner
 
 app = FastAPI()
 
+@app.middleware("http")
+async def no_cache(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
 KEYS = {
     "playpause": "space",
     "back": "left",

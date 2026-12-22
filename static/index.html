@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#111111">
   <title>Laptop Remote</title>
   <style>
+    #voldown, #volup { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; }
     * { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     body { background: #111; color: #eee; font-family: sans-serif; padding: 16px; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -23,9 +24,9 @@
 <body>
     <div class="grid">
 
-    <button onclick="send('voldown')">🔉 Vol -</button>
+     <button id="voldown">🔉 Vol -</button>
     <button onclick="send('mute')">🔇 Mute</button>
-    <button onclick="send('volup')">🔊 Vol +</button>
+    <button id="volup">🔊 Vol +</button>
     <button class="wide danger"
       onclick="if (confirm('Shut down the laptop?')) send('shutdown')">Shut down</button>
     <button class="wide" onclick="send('cancel')">Cancel shutdown</button>
@@ -232,5 +233,25 @@
     draw();
     attachPad(document.getElementById('kbpad'));
   </script>
+  <script>
+    function holdKey(button, key) {
+      let delay, repeat;
+      const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+      button.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);  // keep receiving events even if the finger drifts
+        stop();
+        mouse({ type: 'key', key });
+        delay = setTimeout(() => {
+          repeat = setInterval(() => mouse({ type: 'key', key }), 100);
+        }, 350);
+      });
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        button.addEventListener(name, stop);
+      button.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    holdKey(document.getElementById('voldown'), 'volumedown');
+    holdKey(document.getElementById('volup'), 'volumeup');
+  </script>   
 </body>
 </html>
