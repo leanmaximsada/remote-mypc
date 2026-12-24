@@ -59,6 +59,7 @@
   </div>
   
    <button onclick="mouse({type:'hotkey', keys:['win','tab']})" style="width:100%; margin-top:12px;">🗂 Windows</button>
+     <button onclick="location.href='/screen.html'" style="width:100%; margin-top:12px;">🖥 Live screen</button>
   <button onclick="showKeyboard(true)" style="width:100%; margin-top:12px;">⌨️ Keyboard</button>
 
   <div id="kb">
@@ -91,8 +92,8 @@
           method: 'POST',
           headers: { 'X-Password': password }
         });
-        if (res.status === 401) localStorage.removeItem('password');
-        status.textContent = res.ok ? 'OK' : 'Failed: ' + res.status;
+        // if (res.status === 401) localStorage.removeItem('password');
+        // status.textContent = res.ok ? 'OK' : 'Failed: ' + res.status;
       } catch {
         status.textContent = 'Cannot reach laptop';
       }

@@ -7,6 +7,14 @@ from fastapi.staticfiles import StaticFiles
 from fastapi import WebSocket, WebSocketDisconnect
 from pynput.keyboard import Controller
 
+import asyncio
+import io
+import threading
+import time
+
+import mss
+from PIL import Image
+
 typist = Controller()
 
 PASSWORD = "27102006"  # use your own
@@ -72,6 +80,9 @@ async def touchpad(ws: WebSocket):
                 pyautogui.mouseUp()
             elif m["type"] == "hotkey":
                 pyautogui.hotkey(*m["keys"])
+            elif m["type"] == "tap":
+                w, h = pyautogui.size()
+                pyautogui.click(m["x"] * w, m["y"] * h, button=m.get("button", "left"))
             elif m["type"] == "text":
                 typist.type(m["text"])
             elif m["type"] == "click":
@@ -80,5 +91,42 @@ async def touchpad(ws: WebSocket):
     except WebSocketDisconnect:
         pass
 
+FPS = 10        # frames per second
+WIDTH = 960     # max width sent to the phone
+QUALITY = 50    # JPEG quality, 1-95
+
+_local = threading.local()
+
+
+def grab_frame():
+    if not hasattr(_local, "sct"):
+        _local.sct = mss.mss()
+    shot = _local.sct.grab(_local.sct.monitors[1])  # main monitor
+    img = Image.frombytes("RGB", shot.size, shot.bgra, "raw", "BGRX")
+    img.thumbnail((WIDTH, WIDTH))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=QUALITY)
+    return buf.getvalue()
+
+
+@app.websocket("/screen")
+async def screen(ws: WebSocket):
+    await ws.accept()
+    try:
+        password = await ws.receive_text()
+        if not secrets.compare_digest(password.encode(), PASSWORD.encode()):
+            await ws.close(code=4001)
+            return
+        last = None
+        while True:
+            t0 = time.monotonic()
+            frame = await asyncio.to_thread(grab_frame)
+            if frame != last:  # an unchanged screen costs no data
+                await ws.send_bytes(frame)
+                await ws.receive_text()  # wait for the phone's "ok" so frames never pile up
+                last = frame
+            await asyncio.sleep(max(0.0, 1 / FPS - (time.monotonic() - t0)))
+    except (WebSocketDisconnect, RuntimeError):
+        pass
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

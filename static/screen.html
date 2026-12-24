@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <title>Live screen</title>
+  <style>
+    * { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #fff; font-family: sans-serif; }
+    #screen { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    #bar { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 8px;
+           padding: 6px 8px; background: rgba(0,0,0,.65); z-index: 2; }
+    #bar button { padding: 8px 12px; font-size: 15px; border: 0; border-radius: 8px; background: #333; color: #fff; }
+    #status { font-size: 13px; opacity: .8; }
+    .dot { position: fixed; width: 30px; height: 30px; margin: -15px; border-radius: 50%;
+           background: rgba(255,255,255,.5); pointer-events: none; animation: pop .4s forwards; }
+    @keyframes pop { to { transform: scale(2); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="bar">
+    <button onclick="location.href='/'">⬅ Remote</button>
+    <button onclick="control({type:'key', key:'space'})">⏯</button>
+    <button onclick="reconnect()">↻</button>
+    <span id="status">Connecting…</span>
+  </div>
+  <canvas id="screen"></canvas>
+
+  <script>
+    const canvas = document.getElementById('screen');
+    const ctx = canvas.getContext('2d');
+    const statusEl = document.getElementById('status');
+    const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    let view, ctl;
+
+    function getPassword() {
+      const p = localStorage.getItem('password') || prompt('Password');
+      if (p) localStorage.setItem('password', p);
+      return p;
+    }
+
+    function fit() {
+      if (!canvas.width) return;
+      const s = Math.min(innerWidth / canvas.width, innerHeight / canvas.height);
+      canvas.style.width = canvas.width * s + 'px';
+      canvas.style.height = canvas.height * s + 'px';
+    }
+    addEventListener('resize', fit);
+
+    // ---- video stream ----
+    function startView() {
+      const password = getPassword();
+      if (!password) return;
+      view = new WebSocket(proto + location.host + '/screen');
+      view.onopen = () => view.send(password);
+      view.onmessage = async e => {
+        const bmp = await createImageBitmap(e.data);
+        if (canvas.width !== bmp.width || canvas.height !== bmp.height) {
+          canvas.width = bmp.width; canvas.height = bmp.height; fit();
+        }
+        ctx.drawImage(bmp, 0, 0);
+        bmp.close();
+        statusEl.textContent = 'Live';
+        view.send('ok');
+      };
+      view.onclose = e => {
+        if (e.code === 4001) localStorage.removeItem('password');
+        statusEl.textContent = 'Disconnected';
+      };
+    }
+
+    // ---- control channel ----
+    function startControl() {
+      const password = getPassword();
+      if (!password) return;
+      ctl = new WebSocket(proto + location.host + '/ws');
+      ctl.onopen = () => ctl.send(password);
+      ctl.onclose = e => { if (e.code === 4001) localStorage.removeItem('password'); };
+    }
+    function control(msg) {
+      if (ctl && ctl.readyState === 1) ctl.send(JSON.stringify(msg));
+      else if (!ctl || ctl.readyState === 3) startControl();
+    }
+
+    function reconnect() {
+      if (view) view.close();
+      if (ctl) ctl.close();
+      statusEl.textContent = 'Connecting…';
+      startView(); startControl();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && (!view || view.readyState === 3)) reconnect();
+    });
+
+    // ---- touch: tap = click, hold = right click, two fingers = scroll ----
+    let start = 0, moved = 0, fingers = 0, handled = false, timer = null, lx = 0, ly = 0;
+
+    function pos(t) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (t.clientX - r.left) / r.width, y: (t.clientY - r.top) / r.height };
+    }
+    function ping(x, y) {
+      const d = document.createElement('div');
+      d.className = 'dot'; d.style.left = x + 'px'; d.style.top = y + 'px';
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 400);
+    }
+    function tap(t, button) {
+      const p = pos(t);
+      if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) return;
+      ping(t.clientX, t.clientY);
+      control({ type: 'tap', x: p.x, y: p.y, button });
+    }
+    const avgY = e => Array.from(e.touches).reduce((s, t) => s + t.clientY, 0) / e.touches.length;
+
+    canvas.addEventListener('touchstart', e => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        fingers = 1; moved = 0; handled = false; start = Date.now();
+        const t = e.touches[0];
+        lx = t.clientX; ly = t.clientY;
+        timer = setTimeout(() => {
+          if (moved < 10) { handled = true; tap(t, 'right'); }
+        }, 500);
+      } else {
+        fingers = 2; clearTimeout(timer);
+        ly = avgY(e);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      if (e.touches.length === 2) {
+        const y = avgY(e), dy = Math.round(y - ly);
+        ly = y; moved += Math.abs(dy);
+        if (dy) control({ type: 'scroll', dy });
+      } else {
+        const t = e.touches[0];
+        moved += Math.abs(t.clientX - lx) + Math.abs(t.clientY - ly);
+        lx = t.clientX; ly = t.clientY;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', e => {
+      e.preventDefault();
+      if (e.touches.length > 0) return;
+      clearTimeout(timer);
+      if (!handled && fingers === 1 && moved < 10 && Date.now() - start < 400)
+        tap(e.changedTouches[0], 'left');
+    }, { passive: false });
+
+    for (const name of ['gesturestart', 'gesturechange', 'dblclick'])
+      document.addEventListener(name, e => e.preventDefault(), { passive: false });
+
+    startView();
+    startControl();
+  </script>
+</body>
+</html>
