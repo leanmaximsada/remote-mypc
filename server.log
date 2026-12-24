@@ -100,3 +100,306 @@ INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
 INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
 INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
 INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/voldown HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/volup HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 304 Not Modified
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET /apple-touch-icon.png HTTP/1.1" 404 Not Found
+INFO:     100.127.95.29:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     100.127.95.29:0 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /apple-touch-icon-precomposed.png HTTP/1.1" 404 Not Found
+INFO:     100.127.95.29:0 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /icon-192.png HTTP/1.1" 304 Not Modified
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     Started server process [3912]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started server process [14816]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('0.0.0.0', 8000): only one usage of each socket address (protocol/network address/port) is normally permitted
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3084]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     Started server process [11420]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     Started server process [3836]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 304 Not Modified
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     Started server process [13276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 304 Not Modified
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54104 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54104 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54105 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     192.168.1.166:54106 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54107 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54107 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54107 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     192.168.1.166:54107 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     Started server process [14048]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/back HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/back HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/back HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/forward HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "GET /manifest.json HTTP/1.1" 304 Not Modified
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/mute HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "GET / HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/playpause HTTP/1.1" 200 OK
+INFO:     100.127.95.29:0 - "POST /action/shutdown HTTP/1.1" 200 OK
+INFO:     Started server process [10796]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

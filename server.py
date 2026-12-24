@@ -66,6 +66,12 @@ async def touchpad(ws: WebSocket):
                 pyautogui.scroll(m["dy"] * 3)
             elif m["type"] == "key":
                 pyautogui.press(m["key"])
+            elif m["type"] == "down":
+                pyautogui.mouseDown()
+            elif m["type"] == "up":
+                pyautogui.mouseUp()
+            elif m["type"] == "hotkey":
+                pyautogui.hotkey(*m["keys"])
             elif m["type"] == "text":
                 typist.type(m["text"])
             elif m["type"] == "click":

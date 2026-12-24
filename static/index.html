@@ -9,77 +9,75 @@
   <meta name="theme-color" content="#111111">
   <title>Laptop Remote</title>
   <style>
-    #voldown, #volup { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; }
     * { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-    body { background: #111; color: #eee; font-family: sans-serif; padding: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    button { padding: 20px 8px; font-size: 18px; border: 0; border-radius: 5px;
+    body { background: #111; color: #eee; font-family: sans-serif; padding: 16px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    button { padding: 24px 8px; font-size: 18px; border: 0; border-radius: 12px;
              background: #333; color: #fff; }
     .wide { grid-column: span 3; }
     .danger { background: #a22; }
     #status { text-align: center; }
+    #voldown, #volup { touch-action: none; -webkit-touch-callout: none; }
+
+    #pad { height: 36vh; margin-top: 12px; background: #222; border-radius: 12px; touch-action: none; }
+
+    #kb { display:none; position:fixed; inset:0; background:#333436; padding:6px 3px 8px;
+          box-sizing:border-box; flex-direction:column; }
+    #kb, #kb * { touch-action:none; -webkit-touch-callout:none; }
+    #kb button { padding:0; min-width:0; height:43px; border-radius:5px; background:#707071;
+                 font-size:21px; box-shadow:0 1px 0 #1c1c1c; }
+    #kb button:active { background:#999; }
+    #kb button.dark { background:#4d4d4e; font-size:16px; }
+    #kb button.on { background:#d6d6d6; color:#000; }
+    #kb .row { display:flex; justify-content:center; gap:5px; margin-bottom:10px; }
+    #kbpad { flex:1; min-height:100px; margin:0 3px 10px; background:#2a2a2c; border-radius:12px; }
   </style>
 </head>
-
 <body>
-    <div class="grid">
-
-     <button id="voldown">🔉 Vol -</button>
+  <div class="grid">
+    <button onclick="send('back')">⏪ Back</button>
+    <button onclick="send('playpause')">⏯ Play</button>
+    <button onclick="send('forward')">Next ⏩</button>
+    <button id="voldown">🔉 Vol -</button>
     <button onclick="send('mute')">🔇 Mute</button>
     <button id="volup">🔊 Vol +</button>
     <button class="wide danger"
       onclick="if (confirm('Shut down the laptop?')) send('shutdown')">Shut down</button>
     <button class="wide" onclick="send('cancel')">Cancel shutdown</button>
-        <button onclick="send('back')">⏪ Back</button>
-    <button onclick="send('playpause')">⏯ Play</button>
-    <button onclick="send('forward')">Next ⏩</button>
   </div>
-
   <p id="status"></p>
-    <div id="pad" style="height:40vh; margin-top:12px; background:#222; border-radius:12px; touch-action:none;"></div>
+
+  <div id="pad"></div>
   <div class="grid" style="margin-top:12px; grid-template-columns:1fr 1fr;">
     <button onclick="mouse({type:'click', button:'left'})">Left click</button>
     <button onclick="mouse({type:'click', button:'right'})">Right click</button>
   </div>
+  <div class="grid" style="margin-top:12px;">
+    <button onclick="mouse({type:'hotkey', keys:['ctrl','c']})">Copy</button>
+    <button onclick="mouse({type:'hotkey', keys:['ctrl','v']})">Paste</button>
+    <button onclick="mouse({type:'hotkey', keys:['ctrl','a']})">Select all</button>
+  </div>
+  
+   <button onclick="mouse({type:'hotkey', keys:['win','tab']})" style="width:100%; margin-top:12px;">🗂 Windows</button>
+  <button onclick="showKeyboard(true)" style="width:100%; margin-top:12px;">⌨️ Keyboard</button>
+
+  <div id="kb">
+    <div class="row" style="margin:0 3px 8px; gap:5px;">
+      <button class="dark" style="flex:2;" onclick="showKeyboard(false)">⬅ Back</button>
+      <button class="dark" style="flex:1;" onclick="mouse({type:'hotkey', keys:['ctrl','c']})">Copy</button>
+      <button class="dark" style="flex:1;" onclick="mouse({type:'hotkey', keys:['ctrl','v']})">Paste</button>
+      <button class="dark" style="flex:1.4;" onclick="mouse({type:'hotkey', keys:['ctrl','a']})">Select all</button>
+    </div>
+    <div id="kbpad"></div>
+    <div class="row" style="margin:0 3px 10px; gap:5px;">
+      <button class="dark" style="flex:1;" onclick="mouse({type:'click', button:'left'})">Left click</button>
+      <button class="dark" style="flex:1;" onclick="mouse({type:'click', button:'right'})">Right click</button>
+    </div>
+    <div id="keys"></div>
+  </div>
 
   <script>
-    let ws;
-    function connect() {
-      const password = localStorage.getItem('password') || prompt('Password');
-      if (!password) return;
-      localStorage.setItem('password', password);
-      ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
-      ws.onopen = () => ws.send(password);
-      ws.onclose = e => { if (e.code === 4001) localStorage.removeItem('password'); };
-    }
-    function mouse(msg) {
-      if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
-      else if (!ws || ws.readyState === 3) connect();
-    }
-
-    const pad = document.getElementById('pad');
-    let x, y, moved, start, fingers;
-    pad.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) { moved = 0; start = Date.now(); fingers = 1; }
-      else fingers = e.touches.length;
-      x = e.touches[0].clientX; y = e.touches[0].clientY;
-    });
-    pad.addEventListener('touchmove', e => {
-      const t = e.touches[0];
-      const dx = Math.round(t.clientX - x), dy = Math.round(t.clientY - y);
-      x = t.clientX; y = t.clientY;
-      moved += Math.abs(dx) + Math.abs(dy);
-      if (e.touches.length === 2) mouse({type:'scroll', dy});
-      else if (fingers === 1) mouse({type:'move', dx: dx * 2, dy: dy * 2});
-    });
-    pad.addEventListener('touchend', e => {
-      if (e.touches.length === 0 && moved < 10 && Date.now() - start < 250)
-        mouse({type:'click', button: fingers === 2 ? 'right' : 'left'});
-    });
-    connect();
-  </script>
-
-  <script>
+    // ---------- buttons (HTTP) ----------
     async function send(name) {
       const status = document.getElementById('status');
       let password = localStorage.getItem('password');
@@ -93,34 +91,108 @@
           method: 'POST',
           headers: { 'X-Password': password }
         });
-        // if (res.status === 401) localStorage.removeItem('password');
-        // status.textContent = res.ok ? 'OK' : 'Failed: ' + res.status;
-      } catch {       
+        if (res.status === 401) localStorage.removeItem('password');
+        status.textContent = res.ok ? 'OK' : 'Failed: ' + res.status;
+      } catch {
         status.textContent = 'Cannot reach laptop';
       }
     }
-  </script>
-  <button onclick="showKeyboard(true)" style="width:100%; margin-top:12px;">⌨️ Keyboard</button>
 
-  <style>
-    #kb { display:none; position:fixed; inset:0; background:#333436; padding:6px 3px 8px;
-          box-sizing:border-box; flex-direction:column; }
-    #kb, #kb * { touch-action:none; -webkit-touch-callout:none; }
-    #kb button { padding:0; min-width:0; height:43px; border-radius:5px; background:#707071;
-                 font-size:21px; box-shadow:0 1px 0 #1c1c1c; }
-    #kb button:active { background:#999; }
-    #kb button.dark { background:#4d4d4e; font-size:16px; }
-    #kb button.on { background:#d6d6d6; color:#000; }
-    #kb .row { display:flex; justify-content:center; gap:5px; margin-bottom:10px; }
-    #kbpad { flex:1; min-height:100px; margin:0 3px 10px; background:#2a2a2c; border-radius:12px; }
-  </style>
-  <div id="kb">
-    <button class="dark" style="flex:none; margin:0 3px 8px;" onclick="showKeyboard(false)">⬅ Back to remote</button>
-    <div id="kbpad"></div>
-    <div id="keys"></div>
-  </div>
+    // ---------- live connection (WebSocket) ----------
+    let ws;
+    function connect() {
+      const password = localStorage.getItem('password') || prompt('Password');
+      if (!password) return;
+      localStorage.setItem('password', password);
+      ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+      ws.onopen = () => ws.send(password);
+      ws.onclose = e => { if (e.code === 4001) localStorage.removeItem('password'); };
+    }
+    function mouse(msg) {
+      if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg));
+      else if (!ws || ws.readyState === 3) connect();
+    }
+    function press(key) { mouse({ type: 'key', key }); }
 
-  <script>
+    // ---------- touchpad ----------
+    function attachPad(el) {
+      let x, y, moved, start, fingers = 1, lastTap = 0, pendingDrag = false, dragging = false;
+      let gy = 0, fired = false;   // 4-finger swipe
+
+      const avgY = e => Array.from(e.touches).reduce((s, t) => s + t.clientY, 0) / e.touches.length;
+
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) {
+          moved = 0; start = Date.now(); fingers = 1;
+          pendingDrag = start - lastTap < 300;
+        } else {
+          fingers = Math.max(fingers, e.touches.length);
+          pendingDrag = false;
+        }
+        if (e.touches.length === 4) { gy = avgY(e); fired = false; }
+        x = e.touches[0].clientX; y = e.touches[0].clientY;
+      });
+
+      el.addEventListener('touchmove', e => {
+        if (e.touches.length >= 4) {
+          if (!fired) {
+            const d = avgY(e) - gy;
+            if (d < -60) { mouse({ type: 'hotkey', keys: ['win', 'tab'] }); fired = true; }  // swipe up: show windows
+            if (d > 60)  { press('esc'); fired = true; }                                      // swipe down: close it
+          }
+          return;
+        }
+        const t = e.touches[0];
+        const dx = Math.round(t.clientX - x), dy = Math.round(t.clientY - y);
+        x = t.clientX; y = t.clientY;
+        moved += Math.abs(dx) + Math.abs(dy);
+        if (e.touches.length === 2) {
+          mouse({ type: 'scroll', dy });
+        } else if (fingers === 1) {
+          if (pendingDrag && !dragging && moved > 6) {
+            dragging = true;
+            mouse({ type: 'down' });
+          }
+          mouse({ type: 'move', dx: dx * 2, dy: dy * 2 });
+        }
+      });
+
+      el.addEventListener('touchend', e => {
+        if (e.touches.length > 0) return;
+        if (dragging) {
+          mouse({ type: 'up' });
+          dragging = false; pendingDrag = false; lastTap = 0;
+          return;
+        }
+        if (fingers <= 2 && moved < 10 && Date.now() - start < 250) {
+          if (fingers === 2) {
+            mouse({ type: 'click', button: 'right' });
+          } else {
+            mouse({ type: 'click', button: 'left' });
+            lastTap = Date.now();
+          }
+        }
+        pendingDrag = false;
+      });
+    }
+
+    // ---------- hold a button to repeat ----------
+    function holdKey(button, key, interval) {
+      let delay, repeat;
+      const stop = () => { clearTimeout(delay); clearInterval(repeat); };
+      button.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        try { button.setPointerCapture(e.pointerId); } catch {}
+        stop();
+        press(key);
+        delay = setTimeout(() => { repeat = setInterval(() => press(key), interval); }, 350);
+      });
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        button.addEventListener(name, stop);
+      button.addEventListener('contextmenu', e => e.preventDefault());
+    }
+
+    // ---------- keyboard ----------
     let shift = false, page = 'en', lang = 'en';
     const layouts = {
       en:    ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m'],
@@ -137,27 +209,12 @@
     function showKeyboard(show) {
       document.getElementById('kb').style.display = show ? 'flex' : 'none';
     }
-    function press(key) { mouse({ type: 'key', key }); }
     function go(next) {
       page = next; shift = false;
       if (next === 'en' || next === 'km') lang = next;
       draw();
     }
-    function holdRepeat(button) {
-      let delay, repeat;
-      const stop = () => { clearTimeout(delay); clearInterval(repeat); };
-      button.onpointerdown = e => {
-        e.preventDefault();
-        stop();
-        press('backspace');
-        delay = setTimeout(() => {
-          repeat = setInterval(() => press('backspace'), 80);
-        }, 400);
-      };
-      for (const name of ['pointerup', 'pointercancel', 'pointerleave'])
-        button.addEventListener(name, stop);
-      button.oncontextmenu = e => e.preventDefault();
-    }
+
     function draw() {
       const keys = document.getElementById('keys');
       keys.innerHTML = '';
@@ -189,7 +246,10 @@
             if (shift) { shift = false; draw(); }
           }, page === 'en' ? 'calc((100% - 45px) / 10)' : null);
         }
-        if (last && page !== 'emoji') holdRepeat(add(row, '⌫', () => {}, '10%', 'dark'));
+        if (last && page !== 'emoji') {
+          const back = add(row, '⌫', () => {}, '10%', 'dark');
+          holdKey(back, 'backspace', 80);
+        }
       });
 
       const bottom = newRow();
@@ -205,53 +265,16 @@
       add(globe, '🌐', () => go(khmer ? 'en' : 'km'), '14%', 'dark');
     }
 
-    function attachPad(el) {
-      let x, y, moved, start, fingers;
-      el.addEventListener('touchstart', e => {
-        if (e.touches.length === 1) { moved = 0; start = Date.now(); fingers = 1; }
-        else fingers = e.touches.length;
-        x = e.touches[0].clientX; y = e.touches[0].clientY;
-      });
-      el.addEventListener('touchmove', e => {
-        const t = e.touches[0];
-        const dx = Math.round(t.clientX - x), dy = Math.round(t.clientY - y);
-        x = t.clientX; y = t.clientY;
-        moved += Math.abs(dx) + Math.abs(dy);
-        if (e.touches.length === 2) mouse({type:'scroll', dy});
-        else if (fingers === 1) mouse({type:'move', dx: dx * 2, dy: dy * 2});
-      });
-      el.addEventListener('touchend', e => {
-        if (e.touches.length === 0 && moved < 10 && Date.now() - start < 250)
-          mouse({type:'click', button: fingers === 2 ? 'right' : 'left'});
-      });
-    }
-
-    // block pinch and double-tap zoom, including on iPhone
+    // block pinch and double-tap zoom (iPhone)
     for (const name of ['gesturestart', 'gesturechange', 'dblclick'])
       document.addEventListener(name, e => e.preventDefault(), { passive: false });
 
-    draw();
+    holdKey(document.getElementById('voldown'), 'volumedown', 100);
+    holdKey(document.getElementById('volup'), 'volumeup', 100);
+    attachPad(document.getElementById('pad'));
     attachPad(document.getElementById('kbpad'));
+    draw();
+    connect();
   </script>
-  <script>
-    function holdKey(button, key) {
-      let delay, repeat;
-      const stop = () => { clearTimeout(delay); clearInterval(repeat); };
-      button.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        button.setPointerCapture(e.pointerId);  // keep receiving events even if the finger drifts
-        stop();
-        mouse({ type: 'key', key });
-        delay = setTimeout(() => {
-          repeat = setInterval(() => mouse({ type: 'key', key }), 100);
-        }, 350);
-      });
-      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
-        button.addEventListener(name, stop);
-      button.addEventListener('contextmenu', e => e.preventDefault());
-    }
-    holdKey(document.getElementById('voldown'), 'volumedown');
-    holdKey(document.getElementById('volup'), 'volumeup');
-  </script>   
 </body>
 </html>
